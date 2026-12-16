@@ -37,7 +37,7 @@ CREATE TABLE ouvrages (
     titre VARCHAR(255) NOT NULL,
     auteur VARCHAR(150) NOT NULL,
     isbn VARCHAR(20) NOT NULL UNIQUE,
-    annee_publication YEAR,
+    annee_publication SMALLINT,
     nombre_exemplaires INT NOT NULL DEFAULT 0,     /* si il n y a rien affiche  0 auto*/
     PRIMARY KEY (id_ouvrages),
     CHECK (nombre_exemplaires >= 0)
