@@ -33,3 +33,4 @@ VALUES
 ('Voyage au centre de la Terre', 'Jules Verne', '9782070360421', 1864, 4);
 
 SELECT * FROM ouvrages;
+
