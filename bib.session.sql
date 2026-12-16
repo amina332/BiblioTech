@@ -1,4 +1,4 @@
-DROP DATABASE BIB;
+DROP DATABASE IF EXISTS BIB;
 CREATE DATABASE bib;
 
 USE bib;
@@ -33,12 +33,12 @@ CREATE TABLE adherents (
 
 
 CREATE TABLE ouvrages (
-    id_ouvrages INT AUTO_INCREMENT,
+    id_ouvrages INT AUTO_INCREMENT,    /*donner un nv id automatiquement*/
     titre VARCHAR(255) NOT NULL,
     auteur VARCHAR(150) NOT NULL,
     isbn VARCHAR(20) NOT NULL UNIQUE,
     annee_publication YEAR,
-    nombre_exemplaires INT NOT NULL DEFAULT 0,
+    nombre_exemplaires INT NOT NULL DEFAULT 0,     /* si il n y a rien affiche  0 auto*/
     PRIMARY KEY (id_ouvrages),
     CHECK (nombre_exemplaires >= 0)
 
@@ -68,7 +68,7 @@ CREATE TABLE ouvrage_categorie (
     id_categories INT NOT NULL,
     PRIMARY KEY (id_ouvrages, id_categories),
     FOREIGN KEY (id_ouvrages)
-    REFERENCES ouvrages(id_ouvrages)
+    REFERENCES ouvrages(id_ouvrages)   /*lier avec la table*/
     ON DELETE CASCADE,
     FOREIGN KEY (id_categories)
     REFERENCES categories(id_categories)
