@@ -4,26 +4,23 @@ USE bib;
 INSERT INTO prets
 (date_sortie, date_retour_prevue, date_retour_reelle, id_adherents, id_ouvrages)
 VALUES
--- Prêts déjà retournés
 ('2026-01-05', '2026-01-20', '2026-01-18', 1, 1),
 ('2026-02-10', '2026-02-25', '2026-02-24', 2, 2),
 ('2026-03-01', '2026-03-15', '2026-03-12', 3, 3),
 ('2026-04-05', '2026-04-20', '2026-04-19', 4, 4),
 ('2026-05-10', '2026-05-25', '2026-05-23', 5, 5),
 
--- Prêts en retard
 ('2026-10-01', '2026-10-15', NULL, 6, 6),
 ('2026-10-05', '2026-10-20', NULL, 7, 7),
 ('2026-11-01', '2026-11-15', NULL, 8, 8),
 ('2026-11-10', '2026-11-25', NULL, 9, 9),
 ('2026-11-15', '2026-11-30', NULL, 10, 10),
 
--- Prêts encore en cours
 ('2026-12-01', '2026-12-20', NULL, 1, 11),
 ('2026-12-02', '2026-12-22', NULL, 2, 12),
 ('2026-12-03', '2026-12-25', NULL, 3, 13),
 ('2026-12-04', '2026-12-28', NULL, 4, 14),
 ('2026-12-05', '2026-12-30', NULL, 5, 15);
 
-SELECT * FROM prets;
-SELECT COUNT(*) FROM prets;
+SELECT * FROM prets;   /*affiche toutes les informations de tous les prets.*/
+SELECT COUNT(*) FROM prets;   /*affiche le nombre total de prets dans la table*/
