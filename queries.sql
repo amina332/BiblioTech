@@ -1,13 +1,16 @@
 
 USE bib;
 
+-- Besoin client : consulter les 10 premiers ouvrages par ordre alphabétique.
 SELECT *
 FROM ouvrages
 ORDER BY titre ASC
 LIMIT 10;
 
+-- Besoin client : consulter les 10 premiers adhérents par ordre alphabétique.
 SELECT *FROM adherents ORDER BY nom ASC LIMIT 10;
 
+-- Besoin client : consulter les 10 prêts les plus récents.
 SELECT *FROM prets ORDER BY date_sortie DESC LIMIT 10;
 
 SELECT
@@ -41,3 +44,13 @@ SELECT a.nom, a.prenom, COUNT(p.id_prets) AS nombre_prets
  FROM adherents a
  LEFT JOIN prets p
  ON a.id_adherents = p.id_adherents GROUP BY a.id_adherents, a.nom, a.prenom;     /*cmpter le nombre de prets pour chaque adherent*/
+
+SELECT      /*afficher les adherents qui ont effectue au moins 2 pret*/
+    a.nom,
+    a.prenom,
+    COUNT(p.id_prets) AS nombre_prets
+FROM adherents a
+INNER JOIN prets p
+ON a.id_adherents = p.id_adherents
+GROUP BY a.id_adherents, a.nom, a.prenom
+HAVING COUNT(p.id_prets) >= 2;
