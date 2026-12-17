@@ -1,9 +1,14 @@
 
 USE bib;
 
-SELECT *FROM ouvrages;
-SELECT *FROM adherents;
-SELECT *FROM prets;
+SELECT *
+FROM ouvrages
+ORDER BY titre ASC
+LIMIT 10;
+
+SELECT *FROM adherents ORDER BY nom ASC LIMIT 10;
+
+SELECT *FROM prets ORDER BY date_sortie DESC LIMIT 10;
 
 SELECT
     p.id_prets,
@@ -17,9 +22,18 @@ ON p.id_adherents = a.id_adherents
 JOIN ouvrages o 
 ON p.id_ouvrages = o.id_ouvrages;
 
-SELECT *FROM prets WHERE date_retour_reelle IS NULL AND date_retour_prevue < CURRENT_DATE;   /*afficher les prets en retard*/
+SELECT *
+FROM prets
+WHERE date_retour_reelle IS NULL
+AND date_retour_prevue < CURRENT_DATE
+ORDER BY date_retour_prevue ASC
+LIMIT 10;
 
-SELECT *FROM prets WHERE date_retour_reelle IS NOT NULL;    /afficher les prets deja retourne*/
+SELECT *
+FROM prets
+WHERE date_retour_reelle IS NOT NULL
+ORDER BY date_retour_reelle DESC
+LIMIT 10;
 
 SELECT o.* FROM ouvrages o LEFT JOIN prets p ON o.id_ouvrages = p.id_ouvrages WHERE p.id_prets IS NULL;     /*afficher les ouvrages jamais emprunte*/
 
