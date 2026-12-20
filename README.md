@@ -1,171 +1,111 @@
-# BiblioTech — Gestion d'une médiathèque
+ BiblioTech
 
-## 1. Présentation du projet
+ Présentation du projet
 
 BiblioTech est un projet de conception et d'implémentation d'une base de données relationnelle pour une médiathèque.
 
-L'objectif est de centraliser et de sécuriser la gestion des adhérents, des ouvrages, des catégories et des prêts.
+Une médiathèque gère ses adhérents, ses ouvrages et ses prêts dans des cahiers et des tableurs. Le responsable souhaite disposer d'une base de données unique, fiable et interrogeable, qui servira de socle à une future application web.
 
-La base de données servira de socle à une future application web destinée aux bibliothécaires et au responsable de la médiathèque.
+ Objectifs du projet
 
-## 2. Objectifs
+- Concevoir une base de données relationnelle.
+- Gérer les adhérents et leurs inscriptions.
+- Gérer les ouvrages et leurs catégories.
+- Enregistrer et suivre les prêts.
+- Garantir l'intégrité et la cohérence des données.
+- Réaliser des requêtes SQL pour répondre aux besoins du responsable.
 
-- Gérer les informations des adhérents.
-- Enregistrer les ouvrages et leurs catégories.
-- Enregistrer les prêts et les retours.
-- Identifier les prêts en retard.
-- Consulter les ouvrages jamais empruntés.
-- Produire des statistiques sur les prêts.
-- Garantir la cohérence et l'intégrité des données.
+ Technologies utilisées
 
-## 3. Technologies utilisées
+- **MySQL 8.0** : système de gestion de base de données.
+- **SQL** : création, manipulation et interrogation des données.
+- **Visual Studio Code** : éditeur de code.
+- **Git et GitHub** : gestion de versions et hébergement du projet.
 
-- **SGBD :** MySQL 8.0
-- **Langage :** SQL
-- **Éditeur de code :** Visual Studio Code
-- **Versionnement :** Git et GitHub
-- **Modélisation :** ERD
+ Modèle de données
 
-## 4. Modèle de données
-
-La base de données contient cinq tables principales :
+La base de données `bib` contient cinq tables :
 
 | Table | Description |
 |---|---|
-| `adherents` | Informations des adhérents |
-| `ouvrages` | Informations des livres |
-| `categories` | Catégories des ouvrages |
-| `prets` | Informations des prêts et des retours |
-| `ouvrage_categorie` | Table pivot entre les ouvrages et les catégories |
+| `adherents` | Informations sur les adhérents. |
+| `ouvrages` | Informations sur les ouvrages. |
+| `categories` | Catégories des ouvrages. |
+| `prets` | Informations sur les prêts. |
+| `ouvrage_categorie` | Association entre les ouvrages et les catégories. |
 
-### Relations entre les tables
+ Diagramme de la base de données
 
-- Un adhérent peut effectuer plusieurs prêts (1:N).
-- Un ouvrage peut être concerné par plusieurs prêts (1:N).
-- Un ouvrage peut appartenir à plusieurs catégories et une catégorie peut contenir plusieurs ouvrages (N:N).
-- La table `ouvrage_categorie` permet de gérer la relation N:N.
+Le diagramme ci-dessous présente les différentes tables ainsi que leurs relations.
 
-## 5. Structure du projet
+![Diagramme de la base de données BiblioTech](img/image.png)
+
+ Structure du projet
 
 ```text
 BiblioTech/
 │
-├── schema.sql
+├── .vscode/
+│
+├── img/
+│   └── image.png
+│
+├── adherents.sql
 ├── data.sql
+├── image.png
+├── journal_tests.md
 ├── prets.sql
 ├── queries.sql
-├── test.sql
 ├── README.md
-└── ...
+├── schema.sql
+└── test.sql
 ```
 
-## 6. Installation et création de la base de données
+ Installation et configuration
 
-### Prérequis
-
-- Installer MySQL 8.0.
-- Installer Git.
-- Installer Visual Studio Code.
-
-### Étape 1 : Cloner le dépôt
+ 1. Cloner le projet
 
 ```bash
 git clone https://github.com/amina332/BiblioTech.git
 ```
 
-Accéder au dossier :
+ 2. Accéder au dossier
 
 ```bash
 cd BiblioTech
 ```
 
-### Étape 2 : Se connecter à MySQL
-
-```bash
-mysql -u root -p
-```
-
-### Étape 3 : Créer la structure de la base
-
-Depuis le terminal Git Bash, dans le dossier du projet :
+ 3. Créer la base de données
 
 ```bash
 mysql -u root -p < schema.sql
 ```
 
-**Attention :** le script `schema.sql` commence par supprimer puis recréer la base `bib`. Cette commande efface les données existantes de cette base.
+**Attention :** le fichier `schema.sql` contient une commande qui supprime et recrée la base de données `bib`. Son exécution supprime les données existantes.
 
-### Étape 4 : Insérer les données
-
-Exécuter les scripts d'insertion dans cet ordre :
+ 4. Insérer les données
 
 ```bash
 mysql -u root -p bib < data.sql
+```
+
+Puis exécuter les scripts complémentaires selon leur contenu :
+
+```bash
+mysql -u root -p bib < adherents.sql
 mysql -u root -p bib < prets.sql
 ```
 
-Ces scripts permettent d'alimenter la base avec des données de test.
+ Requêtes SQL
 
-## 7. Exécution des requêtes SQL
+Le fichier `queries.sql` contient les requêtes permettant de répondre aux besoins du responsable de la médiathèque.
 
-Pour consulter les données et les statistiques, exécuter :
+Ces requêtes permettent notamment de :
 
-```bash
-mysql -u root -p bib < queries.sql
-```
-
-Le fichier `queries.sql` contient notamment des requêtes utilisant :
-
-- SELECT, WHERE, ORDER BY et LIMIT.
-- INNER JOIN et LEFT JOIN.
-- COUNT et GROUP BY.
-- HAVING.
-
-Ces requêtes permettent de répondre aux besoins des bibliothécaires et du responsable.
-
-## 8. Contraintes et intégrité des données
-
-Plusieurs contraintes sont mises en place pour garantir la fiabilité de la base :
-
-- PRIMARY KEY : identifier chaque enregistrement.
-- FOREIGN KEY : relier les tables.
-- NOT NULL : rendre certaines informations obligatoires.
-- UNIQUE : empêcher les doublons d'emails et d'ISBN.
-- DEFAULT : définir des valeurs automatiques.
-- CHECK : contrôler la validité des valeurs.
-- ON DELETE RESTRICT : empêcher la suppression d'un adhérent ayant encore des prêts.
-- ON DELETE CASCADE : supprimer automatiquement les associations dans la table pivot lorsqu'un ouvrage ou une catégorie est supprimé.
-
-## 9. Tests manuels
-
-Les tests manuels permettent de vérifier le bon fonctionnement des contraintes et des règles d'intégrité.
-
-Les vérifications comprennent :
-
-- L'unicité des emails et des ISBN.
-- Le comportement de la suppression d'un adhérent.
-- Les valeurs par défaut.
-- Les contraintes CHECK.
-- Les tentatives d'insertion de données invalides.
-
-Les résultats et les messages d'erreur obtenus sont consignés dans `journal_tests.md`.
-
-## 10. Versionnement
-
-Le projet est versionné avec Git et hébergé sur GitHub.
-
-Dépôt GitHub :  
-https://github.com/amina332/BiblioTech
-
-Des commits réguliers permettent de suivre l'évolution du projet et de conserver l'historique des modifications.
-
-## 11. Résultat attendu
-
-À la fin du projet, la base de données BiblioTech doit permettre de gérer les adhérents, les ouvrages, les catégories et les prêts de manière centralisée, cohérente et fiable.
-
-Elle constitue la base de données de la future application web de gestion de la médiathèque.
-
-## 12.capture d ecraan du shema
-![capture](image.png)
-
-![Diagramme de la base de données BiblioTech](img/image.png)
+- Consulter les ouvrages et les adhérents.
+- Afficher les prêts les plus récents.
+- Identifier les prêts en retard.
+- Consulter les prêts retournés.
+- Trouver les ouvrages jamais empruntés.
+- Compter les prêts par adhérent.
+- Utiliser les
