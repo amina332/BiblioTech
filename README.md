@@ -55,7 +55,6 @@ BiblioTech/
 ├── prets.sql
 ├── queries.sql
 ├── test.sql
-├── journal_tests.md
 ├── README.md
 └── ...
 ```
